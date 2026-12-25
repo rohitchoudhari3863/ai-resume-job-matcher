@@ -2,6 +2,8 @@
 
 An LLM API project built with Python, Streamlit, and the Gemini API.
 
+**Live demo:** https://ai-resume-job-matcher-inn.streamlit.app
+
 Upload a resume PDF, paste a job description, and the app returns:
 
 - A match score out of 100
@@ -57,4 +59,4 @@ Upload a resume PDF, paste a job description, and the app returns:
 - ATS keyword score
 - Multiple job description comparison
 - Resume bullet-point rewriter
-- Interview questions based on the job description
+- Downloadable PDF analysis report
