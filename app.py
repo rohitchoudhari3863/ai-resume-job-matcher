@@ -74,11 +74,18 @@ about the candidate's own resume. For each question, add one short line on
 what a good answer should cover.
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-    )
-    return response.text or "No response received. Please try again."
+    last_error = None
+    for model in ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash"]:
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+            )
+            return response.text or "No response received. Please try again."
+        except Exception as error:
+            last_error = error
+            continue
+    raise last_error
 
 
 uploaded_resume = st.file_uploader("Upload your resume (PDF)", type=["pdf"])
